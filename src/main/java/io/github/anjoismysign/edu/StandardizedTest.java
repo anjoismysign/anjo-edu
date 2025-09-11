@@ -10,19 +10,22 @@ public class StandardizedTest {
     private @NotNull String b;
     private @NotNull String c;
     private @NotNull String d;
+    private char answer;
 
     public StandardizedTest(
             @NotNull String question,
             @NotNull String a,
             @NotNull String b,
             @NotNull String c,
-            @NotNull String d
+            @NotNull String d,
+            char answer
     ) {
         this.question = question;
         this.a = a;
         this.b = b;
         this.c = c;
         this.d = d;
+        this.answer = answer;
     }
 
     public @NotNull String getQuestion() {
@@ -65,31 +68,35 @@ public class StandardizedTest {
         this.d = d;
     }
 
+    public char getAnswer() {
+        return answer;
+    }
+
+    public void setAnswer(char answer) {
+        this.answer = answer;
+    }
+
     @Override
-    public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
-        var that = (StandardizedTest) obj;
-        return Objects.equals(this.question, that.question) &&
-                Objects.equals(this.a, that.a) &&
-                Objects.equals(this.b, that.b) &&
-                Objects.equals(this.c, that.c) &&
-                Objects.equals(this.d, that.d);
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        StandardizedTest that = (StandardizedTest) o;
+        return answer == that.answer && Objects.equals(question, that.question) && Objects.equals(a, that.a) && Objects.equals(b, that.b) && Objects.equals(c, that.c) && Objects.equals(d, that.d);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(question, a, b, c, d);
+        return Objects.hash(question, a, b, c, d, answer);
     }
 
     @Override
     public String toString() {
-        return "StandardizedTest[" +
-                "question=" + question + ", " +
-                "a=" + a + ", " +
-                "b=" + b + ", " +
-                "c=" + c + ", " +
-                "d=" + d + ']';
+        return "StandardizedTest{" +
+                "question='" + question + '\'' +
+                ", a='" + a + '\'' +
+                ", b='" + b + '\'' +
+                ", c='" + c + '\'' +
+                ", d='" + d + '\'' +
+                ", answer=" + answer +
+                '}';
     }
-
 }
